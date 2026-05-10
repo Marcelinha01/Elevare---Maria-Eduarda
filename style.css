@@ -1,0 +1,786 @@
+:root {
+    /* Base Colors */
+    --bg-primary: #F1EDE7;
+    --bg-dark: #0D0D0D;
+    --text-primary: #0D0D0D;
+    --text-secondary: #666666;
+    --text-inverted: #FFFFFF;
+    --text-inverted-muted: #A3A3A3;
+    --border-color: #E2DED8;
+
+    /* Technological & Gold Accents */
+    --gold: #C5A059;
+    --gold-glow: rgba(197, 160, 89, 0.4);
+    --grid-color: rgba(197, 160, 89, 0.08);
+
+    /* Typography */
+    --font-sans: 'Manrope', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    overflow-x: hidden;
+    position: relative;
+    /* Technological Background Grid */
+    background-image:
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+/* Golden Tech Glows in background */
+body::before {
+    content: '';
+    position: fixed;
+    top: -20vh;
+    left: -10vw;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(197, 160, 89, 0.15) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    bottom: -20vh;
+    right: -10vw;
+    width: 70vw;
+    height: 70vw;
+    background: radial-gradient(circle, rgba(197, 160, 89, 0.1) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Destino no Header (Lado Esquerdo) */
+.header-logo-destination {
+    width: 350px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.header-logo-destination .header-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.section-padding {
+    padding: 16px 0;
+    /* Minimized spacing significantly */
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Typography Utilities & Gold Details */
+.italic-serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: -1px;
+    color: var(--gold);
+    /* Added gold to serifs */
+}
+
+.pill-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    background-color: transparent;
+    border: 1px solid var(--gold);
+    /* Gold border */
+    border-radius: 100px;
+    color: var(--gold);
+    /* Gold text */
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    box-shadow: 0 0 10px rgba(197, 160, 89, 0.1);
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 14px 32px;
+    border-radius: 100px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-dark {
+    background-color: #2F2823;
+    /* Mesmo tom terroso escuro do rodapé */
+    color: var(--text-inverted);
+    border: 1px solid var(--gold);
+}
+
+.btn-dark:hover {
+    box-shadow: 0 0 20px var(--gold-glow);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--text-primary);
+}
+
+.btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background-color: rgba(197, 160, 89, 0.05);
+}
+
+.btn-huge {
+    padding: 20px 48px;
+    font-size: 20px;
+}
+
+.gold-glow {
+    box-shadow: 0 0 30px var(--gold-glow);
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 24px;
+    left: 0;
+    width: 100%;
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    padding: 0 5%;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1280px;
+    background: rgba(241, 237, 231, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 12px 24px 12px 32px;
+    border-radius: 100px;
+    border: 1px solid var(--gold);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    position: relative;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-primary);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.nav-links a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+/* IMAGE FORMATS (The 4 distinct formats) */
+/* 1. Format Vertical (Hero) */
+.format-vertical {
+    width: 100%;
+    height: 480px;
+    /* Reduced from 650px */
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+/* 2. Format Parallax (About Banner) */
+.parallax-banner {
+    position: relative;
+    background-image: url('assets/images/about_graphic.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 80px 0;
+    /* Vertical spacing only, full width horizontally */
+    padding: 120px 5%;
+    /* Generous padding for the banner feel */
+    overflow: hidden;
+    border-top: 1px solid rgba(197, 160, 89, 0.3);
+    border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+}
+
+.parallax-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(13, 13, 13, 0.75);
+    /* Dark overlay */
+    z-index: 1;
+}
+
+.parallax-content {
+    position: relative;
+    z-index: 2;
+}
+
+.parallax-content .mission-text {
+    color: var(--text-inverted);
+}
+
+.parallax-content .mission-desc {
+    color: var(--text-inverted-muted);
+}
+
+/* 3. Format Square (Services) */
+.format-square {
+    width: 300px;
+    height: 300px;
+    border-radius: 40px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+/* 4. Format Circle (Expert) */
+.format-circle {
+    width: 100%;
+    max-width: 500px;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid var(--gold);
+    padding: 8px;
+    /* Inner ring effect */
+    margin: 0 auto;
+}
+
+.format-circle img {
+    border-radius: 50%;
+}
+
+.format-vertical img,
+.format-landscape img,
+.format-square img,
+.format-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.format-circle img {
+    object-position: center 15%;
+}
+
+.format-vertical:hover img,
+.format-landscape:hover img,
+.format-square:hover img,
+.format-circle:hover img {
+    transform: scale(1.05);
+}
+
+/* Hero Section */
+.hero {
+    padding-top: 140px;
+    /* Space for navbar */
+}
+
+.hero-bg {
+    position: relative;
+    background-image: url('assets/images/hero_background.png');
+    background-size: cover;
+    background-position: center;
+    padding-top: 180px;
+    /* Space for navbar */
+    padding-bottom: 120px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, rgba(241, 237, 231, 0.95) 0%, rgba(241, 237, 231, 0.6) 100%);
+    z-index: 1;
+}
+
+.relative-z {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.hero-title {
+    font-size: clamp(40px, 5vw, 64px);
+    /* Restored smaller size */
+    line-height: 1.05;
+    letter-spacing: -2px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.hero-content {
+    max-width: 650px;
+    margin: 0;
+}
+
+.hero-desc {
+    font-size: 18px;
+    color: var(--text-secondary);
+    max-width: 500px;
+    margin: 0 0 40px 0;
+}
+
+/* Mission Section (Centered About Parallax Content) */
+.mission-text {
+    font-size: clamp(48px, 5vw, 72px);
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 24px;
+    font-weight: 700;
+}
+
+.mission-desc {
+    font-size: 22px;
+    color: var(--text-secondary);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Services Header Layout */
+.services-header-split {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 48px;
+    margin-bottom: 64px;
+}
+
+.section-header h2 {
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 16px;
+    max-width: 700px;
+}
+
+.section-header p {
+    font-size: 20px;
+    color: var(--text-secondary);
+    max-width: 500px;
+}
+
+/* Editorial Services List */
+.editorial-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 64px;
+    row-gap: 16px;
+}
+
+.editorial-service {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 24px;
+    padding: 32px 0;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+    transition: all 0.4s ease;
+}
+
+.editorial-service:hover {
+    background-color: rgba(197, 160, 89, 0.05);
+    padding-left: 16px;
+    padding-right: 16px;
+    border-radius: 8px;
+    /* Slight rounding for hover in grid */
+}
+
+.service-icon {
+    color: var(--gold);
+    display: flex;
+    align-items: flex-start;
+    padding-top: 4px;
+}
+
+.service-content h3 {
+    font-size: 24px;
+    /* Reduced from 32px */
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+}
+
+.service-content p {
+    font-size: 15px;
+    /* Reduced from 18px */
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 800px;
+}
+
+/* Expert Section */
+.hero-grid.reverse {
+    grid-template-columns: 0.8fr 1.2fr;
+}
+
+.expert-content h2 {
+    font-size: 64px;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    margin-bottom: 48px;
+}
+
+.expert-topics {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.tech-border-left {
+    border-left: 2px solid var(--gold);
+    padding-left: 24px;
+}
+
+.topic h4 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.topic p {
+    color: var(--text-secondary);
+    font-size: 18px;
+}
+
+/* CTA Section */
+.cta-section {
+    padding-top: 120px;
+    padding-bottom: 120px;
+}
+
+.footer-title {
+    font-size: clamp(48px, 6vw, 80px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 48px;
+    font-weight: 700;
+}
+
+/* Footer Info (Dark Earthy Tone) */
+.footer {
+    background-color: #2F2823;
+    /* Tom terroso mais escuro e luxuoso */
+    color: #F1EDE7;
+}
+
+.footer-main {
+    padding-top: 80px;
+    padding-bottom: 40px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+}
+
+.footer-brand .logo {
+    color: #FFFFFF;
+}
+
+.footer-brand p {
+    color: rgba(241, 237, 231, 0.7);
+    font-size: 15px;
+    max-width: 300px;
+}
+
+.footer-grid h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #FFFFFF;
+}
+
+.footer-links,
+.footer-contact,
+.footer-social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.footer-grid a,
+.footer-grid p {
+    color: rgba(241, 237, 231, 0.7);
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.footer-grid a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(241, 237, 231, 0.1);
+    font-size: 14px;
+    color: rgba(241, 237, 231, 0.6);
+}
+
+.footer-legal a {
+    color: rgba(241, 237, 231, 0.6);
+    text-decoration: none;
+    margin-left: 24px;
+    transition: color 0.3s ease;
+}
+
+.footer-legal a:hover {
+    color: var(--gold);
+}
+
+/* Process Background Banner */
+.process-bg {
+    position: relative;
+    background-image: url('assets/images/services_graphic.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin-top: 80px;
+    padding-top: 80px;
+    padding-bottom: 80px;
+    border-top: 1px solid rgba(197, 160, 89, 0.3);
+    border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+}
+
+.process-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(13, 13, 13, 0.88);
+    /* Dark elegant overlay */
+    z-index: 1;
+}
+
+/* Step-by-step Editorial Grid */
+.process-steps {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.step {
+    position: relative;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.03);
+    /* Subtle translucent background for dark theme */
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    border: 1px solid rgba(197, 160, 89, 0.15);
+}
+
+.step:hover {
+    background: rgba(197, 160, 89, 0.08);
+    /* Gold tint on hover */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    /* Stronger shadow for dark bg */
+    border-color: rgba(197, 160, 89, 0.5);
+}
+
+.step-number {
+    position: absolute;
+    top: -20px;
+    right: 10px;
+    font-family: var(--font-serif);
+    font-size: 140px;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--gold);
+    opacity: 0.08;
+    line-height: 1;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.step:hover .step-number {
+    opacity: 0.15;
+    transform: scale(1.05);
+}
+
+.step-content {
+    position: relative;
+    z-index: 2;
+}
+
+.step-content h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+    color: var(--text-inverted);
+    /* White text for dark bg */
+}
+
+.step-content p {
+    color: rgba(255, 255, 255, 0.7);
+    /* Off-white text */
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Animations */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+
+    .hero-grid,
+    .hero-grid.reverse {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+
+    .format-vertical {
+        height: 500px;
+    }
+
+    .format-square {
+        display: none;
+        /* Hide decorative square on mobile to save space */
+    }
+
+    .services-header-split {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        padding-top: 150px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .editorial-list {
+        grid-template-columns: 1fr;
+    }
+
+    .editorial-service {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 32px 0;
+    }
+
+    .service-content h3 {
+        font-size: 22px;
+    }
+
+    .process-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+
+    .footer-bottom {
+        flex-direction: column-reverse;
+        gap: 24px;
+        text-align: center;
+    }
+
+    .footer-legal a {
+        margin: 0 12px;
+    }
+
+    .nav-container {
+        padding: 12px;
+    }
+}
